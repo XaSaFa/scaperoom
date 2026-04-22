@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar' if obj else 'Nou' }} objecte{% endblock %}
+{% block content %}
+<h1>{{ 'Editar' if obj else 'Nou' }} objecte</h1>
+
+<div class="form-card">
+    <form method="post">
+        <div class="form-group">
+            <label for="nom">Nom *</label>
+            <input type="text" id="nom" name="nom" value="{{ obj.nom if obj else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label for="descripcio">Descripció</label>
+            <textarea id="descripcio" name="descripcio">{{ obj.descripcio if obj else '' }}</textarea>
+        </div>
+        <div class="form-group">
+            <label for="imatge">Imatge (ruta)</label>
+            <input type="text" id="imatge" name="imatge" value="{{ obj.imatge if obj else '' }}"
+                   placeholder="/static/img/objecte.png">
+        </div>
+        <div class="form-group">
+            <label for="localitzacio_id">Ubicació inicial</label>
+            <select id="localitzacio_id" name="localitzacio_id">
+                <option value="">🎒 Inventari inicial (no a cap sala)</option>
+                {% for loc in localitzacions %}
+                <option value="{{ loc.id }}"
+                    {% if obj and obj.localitzacio_id == loc.id %}selected{% endif %}>
+                    {{ loc.nom }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;">
+            <div class="form-group">
+                <label for="pos_x">Posició X (%)</label>
+                <input type="number" id="pos_x" name="pos_x" step="0.1" min="0" max="100"
+                       value="{{ obj.pos_x if obj else 50 }}">
+            </div>
+            <div class="form-group">
+                <label for="pos_y">Posició Y (%)</label>
+                <input type="number" id="pos_y" name="pos_y" step="0.1" min="0" max="100"
+                       value="{{ obj.pos_y if obj else 50 }}">
+            </div>
+            <div class="form-group">
+                <label for="mida">Mida (%)</label>
+                <input type="number" id="mida" name="mida" step="0.1" min="1"
+                       value="{{ obj.mida if obj else 10 }}">
+                <p class="form-hint">% relatiu a l'amplada de la sala</p>
+            </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="form-group">
+                <label for="usos">Usos</label>
+                <input type="number" id="usos" name="usos" value="{{ obj.usos if obj else -1 }}">
+                <p class="form-hint">-1 = il·limitats, 1 = desapareix en usar-lo</p>
+            </div>
+            <div class="form-group" style="display:flex;align-items:center;padding-top:1.5rem;">
+                <div class="check-row">
+                    <input type="checkbox" id="agafable" name="agafable" value="1"
+                           {% if not obj or obj.agafable %}checked{% endif %}>
+                    <label for="agafable">Agafable</label>
+                </div>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="/objectes" class="btn btn-edit">Cancel·lar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

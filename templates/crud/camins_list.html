@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Camins{% endblock %}
+{% block content %}
+<h1>Camins</h1>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Llista ({{ camins|length }})</h2>
+        <a href="/camins/nou" class="btn btn-primary">+ Nou</a>
+    </div>
+    {% if camins %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom 1</th>
+                <th>↔</th>
+                <th>Nom 2</th>
+                <th>Estat</th>
+                <th>Accions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for c in camins %}
+        <tr>
+            <td style="color:#555;">{{ c.id }}</td>
+            <td>
+                <span style="color:#888;font-size:0.75rem;">{{ c.nom_loc1 }}</span><br>
+                {{ c.nom1 }}
+            </td>
+            <td style="color:#555;text-align:center;">↔</td>
+            <td>
+                <span style="color:#888;font-size:0.75rem;">{{ c.nom_loc2 }}</span><br>
+                {{ c.nom2 }}
+            </td>
+            <td>
+                {% if c.tancat %}
+                <span class="badge badge-lock">🔒 Tancat</span>
+                {% else %}
+                <span class="badge badge-open">Obert</span>
+                {% endif %}
+            </td>
+            <td>
+                <div class="actions">
+                    <a href="/camins/{{ c.id }}/editar" class="btn btn-edit">Editar</a>
+                    <form method="post" action="/camins/{{ c.id }}/eliminar" style="display:inline"
+                          onsubmit="return confirm('Eliminar el camí?')">
+                        <button type="submit" class="btn btn-danger">Eliminar</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty">Cap camí. <a href="/camins/nou" style="color:#70a8e8;">Crea'n un.</a></p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Combinacions{% endblock %}
+{% block content %}
+<h1>Combinacions</h1>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Llista ({{ combinacions|length }})</h2>
+        <a href="/combinacions/nova" class="btn btn-primary">+ Nova</a>
+    </div>
+    {% if combinacions %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Objecte A</th>
+                <th>+</th>
+                <th>Objecte B</th>
+                <th>=</th>
+                <th>Resultat</th>
+                <th>Accions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for c in combinacions %}
+        <tr>
+            <td style="color:#555;">{{ c.id }}</td>
+            <td>{{ c.nom_a }}</td>
+            <td style="color:#555;text-align:center;">+</td>
+            <td>{{ c.nom_b }}</td>
+            <td style="color:#555;text-align:center;">=</td>
+            <td style="color:#f0c040;">{{ c.nom_resultat }}</td>
+            <td>
+                <div class="actions">
+                    <a href="/combinacions/{{ c.id }}/editar" class="btn btn-edit">Editar</a>
+                    <form method="post" action="/combinacions/{{ c.id }}/eliminar" style="display:inline"
+                          onsubmit="return confirm('Eliminar combinació?')">
+                        <button type="submit" class="btn btn-danger">Eliminar</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty">Cap combinació. <a href="/combinacions/nova" style="color:#70a8e8;">Crea'n una.</a></p>
+    {% endif %}
+</div>
+{% endblock %}

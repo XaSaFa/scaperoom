@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CRUD{% endblock %} – Aventura Admin</title>
+    <link rel="stylesheet" href="/static/css/style_crud.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-title">
+        Aventura
+        <small>Administració</small>
+    </div>
+    <nav>
+        <a href="/"            class="nav-link {% if active=='index' %}active{% endif %}">⬛ Inici</a>
+        <div class="nav-sep"></div>
+        <a href="/localitzacions" class="nav-link {% if active=='localitzacions' %}active{% endif %}">🗺 Localitzacions</a>
+        <a href="/camins"         class="nav-link {% if active=='camins' %}active{% endif %}">🚪 Camins</a>
+        <a href="/objectes"       class="nav-link {% if active=='objectes' %}active{% endif %}">📦 Objectes</a>
+        <a href="/combinacions"   class="nav-link {% if active=='combinacions' %}active{% endif %}">⚗️ Combinacions</a>
+        <a href="/interaccions"   class="nav-link {% if active=='interaccions' %}active{% endif %}">⚡ Interaccions</a>
+        <div class="nav-sep"></div>
+        <a href="/importar" class="nav-import">↓ Importar MariaDB</a>
+    </nav>
+</aside>
+
+<main class="main">
+    {% if error %}
+    <div class="flash flash-error">{{ error }}</div>
+    {% endif %}
+    {% if success %}
+    <div class="flash flash-success">{{ success }}</div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

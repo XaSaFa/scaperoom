@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar' if loc else 'Nova' }} localització{% endblock %}
+{% block content %}
+<h1>{{ 'Editar' if loc else 'Nova' }} localització</h1>
+
+<div class="form-card">
+    <form method="post">
+        <div class="form-group">
+            <label for="nom">Nom *</label>
+            <input type="text" id="nom" name="nom" value="{{ loc.nom if loc else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label for="descripcio">Descripció</label>
+            <textarea id="descripcio" name="descripcio">{{ loc.descripcio if loc else '' }}</textarea>
+        </div>
+        <div class="form-group">
+            <label for="imatge">Imatge (ruta)</label>
+            <input type="text" id="imatge" name="imatge" value="{{ loc.imatge if loc else '' }}"
+                   placeholder="/static/img/sala.jpg">
+            <p class="form-hint">Ruta relativa al servidor. El fitxer ha d'existir a static/img/</p>
+        </div>
+        <div class="form-group">
+            <div class="check-row">
+                <input type="checkbox" id="inici" name="inici" value="1"
+                       {% if loc and loc.inici %}checked{% endif %}>
+                <label for="inici">Localització inicial del joc</label>
+            </div>
+            <p class="form-hint">Desmarcarà automàticament l'anterior localització inicial.</p>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="/localitzacions" class="btn btn-edit">Cancel·lar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

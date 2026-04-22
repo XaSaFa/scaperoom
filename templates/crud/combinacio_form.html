@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar' if comb else 'Nova' }} combinació{% endblock %}
+{% block content %}
+<h1>{{ 'Editar' if comb else 'Nova' }} combinació</h1>
+
+<div class="form-card">
+    <form method="post">
+        <div class="form-group">
+            <label for="objecte_a">Objecte A *</label>
+            <select id="objecte_a" name="objecte_a" required>
+                <option value="">— Selecciona —</option>
+                {% for obj in objectes %}
+                <option value="{{ obj.id }}"
+                    {% if comb and comb.objecte_a == obj.id %}selected{% endif %}>
+                    {{ obj.nom }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="objecte_b">Objecte B *</label>
+            <select id="objecte_b" name="objecte_b" required>
+                <option value="">— Selecciona —</option>
+                {% for obj in objectes %}
+                <option value="{{ obj.id }}"
+                    {% if comb and comb.objecte_b == obj.id %}selected{% endif %}>
+                    {{ obj.nom }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="resultat_id">Objecte resultat *</label>
+            <select id="resultat_id" name="resultat_id" required>
+                <option value="">— Selecciona —</option>
+                {% for obj in objectes %}
+                <option value="{{ obj.id }}"
+                    {% if comb and comb.resultat_id == obj.id %}selected{% endif %}>
+                    {{ obj.nom }}
+                </option>
+                {% endfor %}
+            </select>
+            <p class="form-hint">La combinació és simètrica: A+B = B+A.</p>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="/combinacions" class="btn btn-edit">Cancel·lar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

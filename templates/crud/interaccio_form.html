@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar' if inter else 'Nova' }} interacció{% endblock %}
+{% block content %}
+<h1>{{ 'Editar' if inter else 'Nova' }} interacció</h1>
+
+<div class="form-card">
+    <form method="post">
+        <div class="form-group">
+            <label for="objecte_id">Objecte de l'inventari *</label>
+            <select id="objecte_id" name="objecte_id" required>
+                <option value="">— Selecciona —</option>
+                {% for obj in objectes %}
+                <option value="{{ obj.id }}"
+                    {% if inter and inter.objecte_id == obj.id %}selected{% endif %}>
+                    {{ obj.nom }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="form-group">
+                <label for="target_tipus">Tipus de target *</label>
+                <select id="target_tipus" name="target_tipus" required onchange="toggleTarget()">
+                    <option value="objecte" {% if not inter or inter.target_tipus == 'objecte' %}selected{% endif %}>Objecte de la sala</option>
+                    <option value="cami"    {% if inter and inter.target_tipus == 'cami' %}selected{% endif %}>Camí</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Target *</label>
+                <div id="target-objecte">
+                    <select name="target_id_obj">
+                        <option value="">— Selecciona objecte —</option>
+                        {% for obj in objectes %}
+                        <option value="{{ obj.id }}"
+                            {% if inter and inter.target_tipus == 'objecte' and inter.target_id == obj.id %}selected{% endif %}>
+                            {{ obj.nom }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div id="target-cami" style="display:none;">
+                    <select name="target_id_cami">
+                        <option value="">— Selecciona camí —</option>
+                        {% for c in camins %}
+                        <option value="{{ c.id }}"
+                            {% if inter and inter.target_tipus == 'cami' and inter.target_id == c.id %}selected{% endif %}>
+                            {{ c.nom1 }} ↔ {{ c.nom2 }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="resultat_tipus">Resultat *</label>
+            <select id="resultat_tipus" name="resultat_tipus" required onchange="toggleResultat()">
+                <option value="obrir_cami"    {% if not inter or inter.resultat_tipus == 'obrir_cami' %}selected{% endif %}>Obre el camí</option>
+                <option value="crear_objecte" {% if inter and inter.resultat_tipus == 'crear_objecte' %}selected{% endif %}>Crea un objecte</option>
+                <option value="missatge"      {% if inter and inter.resultat_tipus == 'missatge' %}selected{% endif %}>Missatge</option>
+            </select>
+        </div>
+
+        <div class="form-group" id="row-resultat-obj" style="display:none;">
+            <label for="resultat_id">Objecte creat</label>
+            <select id="resultat_id" name="resultat_id">
+                <option value="">— Cap —</option>
+                {% for obj in objectes %}
+                <option value="{{ obj.id }}"
+                    {% if inter and inter.resultat_id == obj.id %}selected{% endif %}>
+                    {{ obj.nom }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group" id="row-missatge">
+            <label for="resultat_missatge">Missatge</label>
+            <input type="text" id="resultat_missatge" name="resultat_missatge"
+                   value="{{ inter.resultat_missatge if inter else '' }}"
+                   placeholder="Text que veurà el jugador">
+        </div>
+
+        <div class="form-group">
+            <div class="check-row">
+                <input type="checkbox" id="consumeix" name="consumeix" value="1"
+                       {% if not inter or inter.consumeix %}checked{% endif %}>
+                <label for="consumeix">L'objecte es consumeix (desapareix de l'inventari)</label>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="/interaccions" class="btn btn-edit">Cancel·lar</a>
+        </div>
+    </form>
+</div>
+
+<script>
+function toggleTarget() {
+    const t = document.getElementById('target_tipus').value;
+    document.getElementById('target-objecte').style.display = t === 'objecte' ? '' : 'none';
+    document.getElementById('target-cami').style.display    = t === 'cami'    ? '' : 'none';
+}
+function toggleResultat() {
+    const r = document.getElementById('resultat_tipus').value;
+    document.getElementById('row-resultat-obj').style.display = r === 'crear_objecte' ? '' : 'none';
+    document.getElementById('row-missatge').style.display      = r === 'missatge'      ? '' : 'none';
+}
+toggleTarget();
+toggleResultat();
+</script>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Objectes{% endblock %}
+{% block content %}
+<h1>Objectes</h1>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Llista ({{ objectes|length }})</h2>
+        <a href="/objectes/nou" class="btn btn-primary">+ Nou</a>
+    </div>
+    {% if objectes %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Ubicació</th>
+                <th>Agafable</th>
+                <th>Usos</th>
+                <th>Mida</th>
+                <th>Accions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for obj in objectes %}
+        <tr>
+            <td style="color:#555;">{{ obj.id }}</td>
+            <td>{{ obj.nom }}</td>
+            <td style="font-size:0.82rem;color:#aaa;">{{ obj.nom_loc or '🎒 Inventari inicial' }}</td>
+            <td>
+                {% if obj.agafable %}
+                <span class="badge badge-yes">Sí</span>
+                {% else %}
+                <span class="badge badge-no">No</span>
+                {% endif %}
+            </td>
+            <td style="color:#aaa;">{{ '∞' if obj.usos == -1 else obj.usos }}</td>
+            <td style="color:#aaa;">{{ obj.mida }}%</td>
+            <td>
+                <div class="actions">
+                    <a href="/objectes/{{ obj.id }}/editar" class="btn btn-edit">Editar</a>
+                    <form method="post" action="/objectes/{{ obj.id }}/eliminar" style="display:inline"
+                          onsubmit="return confirm('Eliminar {{ obj.nom }}?')">
+                        <button type="submit" class="btn btn-danger">Eliminar</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty">Cap objecte. <a href="/objectes/nou" style="color:#70a8e8;">Crea'n un.</a></p>
+    {% endif %}
+</div>
+{% endblock %}

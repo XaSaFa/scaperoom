@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Localitzacions{% endblock %}
+{% block content %}
+<h1>Localitzacions</h1>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Llista ({{ localitzacions|length }})</h2>
+        <a href="/localitzacions/nova" class="btn btn-primary">+ Nova</a>
+    </div>
+    {% if localitzacions %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Imatge</th>
+                <th>Inicial</th>
+                <th>Accions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for loc in localitzacions %}
+        <tr>
+            <td style="color:#555;">{{ loc.id }}</td>
+            <td>{{ loc.nom }}</td>
+            <td style="color:#555;font-size:0.8rem;">{{ loc.imatge or '—' }}</td>
+            <td>
+                {% if loc.inici %}
+                <span class="badge badge-star">▶ Inicial</span>
+                {% else %}
+                <span class="badge badge-no">—</span>
+                {% endif %}
+            </td>
+            <td>
+                <div class="actions">
+                    <a href="/localitzacions/{{ loc.id }}/editar" class="btn btn-edit">Editar</a>
+                    {% if not loc.inici %}
+                    <form method="post" action="/localitzacions/{{ loc.id }}/inici" style="display:inline">
+                        <button type="submit" class="btn btn-warning">▶ Marcar inicial</button>
+                    </form>
+                    {% endif %}
+                    <form method="post" action="/localitzacions/{{ loc.id }}/eliminar" style="display:inline"
+                          onsubmit="return confirm('Eliminar {{ loc.nom }}?')">
+                        <button type="submit" class="btn btn-danger">Eliminar</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty">Cap localització. <a href="/localitzacions/nova" style="color:#70a8e8;">Crea'n una.</a></p>
+    {% endif %}
+</div>
+{% endblock %}

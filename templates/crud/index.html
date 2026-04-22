@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Inici{% endblock %}
+{% block content %}
+<h1>Tauler</h1>
+
+{% if inici %}
+<div class="inici-box">
+    ▶ El joc arrenca a: <strong>{{ inici.nom }}</strong>
+</div>
+{% else %}
+<div class="inici-box warning">
+    ⚠ Cap localització marcada com a inicial. El joc no es pot iniciar.
+</div>
+{% endif %}
+
+<div class="grid-counts">
+    <a href="/localitzacions" class="count-card">
+        <div class="count-n">{{ counts.localitzacions }}</div>
+        <div class="count-label">Localitzacions</div>
+    </a>
+    <a href="/camins" class="count-card">
+        <div class="count-n">{{ counts.camins }}</div>
+        <div class="count-label">Camins</div>
+    </a>
+    <a href="/objectes" class="count-card">
+        <div class="count-n">{{ counts.objectes }}</div>
+        <div class="count-label">Objectes</div>
+    </a>
+    <a href="/combinacions" class="count-card">
+        <div class="count-n">{{ counts.combinacions }}</div>
+        <div class="count-label">Combinacions</div>
+    </a>
+    <a href="/interaccions" class="count-card">
+        <div class="count-n">{{ counts.interaccions }}</div>
+        <div class="count-label">Interaccions</div>
+    </a>
+</div>
+
+<p style="color:#555;font-size:0.85rem;">
+    Joc → <a href="http://localhost:8002" target="_blank" style="color:#70a8e8;">http://localhost:8002</a>
+</p>
+{% endblock %}

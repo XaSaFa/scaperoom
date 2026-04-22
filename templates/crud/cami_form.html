@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar' if cami else 'Nou' }} camí{% endblock %}
+{% block content %}
+<h1>{{ 'Editar' if cami else 'Nou' }} camí</h1>
+
+<div class="form-card">
+    <form method="post">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="form-group">
+                <label for="localitzacio1">Localització 1 *</label>
+                <select id="localitzacio1" name="localitzacio1" required>
+                    <option value="">— Selecciona —</option>
+                    {% for loc in localitzacions %}
+                    <option value="{{ loc.id }}"
+                        {% if cami and cami.localitzacio1 == loc.id %}selected{% endif %}>
+                        {{ loc.nom }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="localitzacio2">Localització 2 *</label>
+                <select id="localitzacio2" name="localitzacio2" required>
+                    <option value="">— Selecciona —</option>
+                    {% for loc in localitzacions %}
+                    <option value="{{ loc.id }}"
+                        {% if cami and cami.localitzacio2 == loc.id %}selected{% endif %}>
+                        {{ loc.nom }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="nom1">Nom vist des de Loc 1 *</label>
+                <input type="text" id="nom1" name="nom1" value="{{ cami.nom1 if cami else '' }}"
+                       placeholder="ex: Porta nord" required>
+            </div>
+            <div class="form-group">
+                <label for="nom2">Nom vist des de Loc 2 *</label>
+                <input type="text" id="nom2" name="nom2" value="{{ cami.nom2 if cami else '' }}"
+                       placeholder="ex: Porta sud" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="check-row">
+                <input type="checkbox" id="tancat" name="tancat" value="1"
+                       {% if cami and cami.tancat %}checked{% endif %}>
+                <label for="tancat">Camí tancat (requereix objecte per obrir)</label>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="/camins" class="btn btn-edit">Cancel·lar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

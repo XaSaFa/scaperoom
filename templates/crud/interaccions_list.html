@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Interaccions{% endblock %}
+{% block content %}
+<h1>Interaccions</h1>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Llista ({{ interaccions|length }})</h2>
+        <a href="/interaccions/nova" class="btn btn-primary">+ Nova</a>
+    </div>
+    {% if interaccions %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Objecte</th>
+                <th>Sobre</th>
+                <th>Resultat</th>
+                <th>Consumeix</th>
+                <th>Accions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for i in interaccions %}
+        <tr>
+            <td style="color:#555;">{{ i.id }}</td>
+            <td>{{ i.nom_objecte }}</td>
+            <td style="font-size:0.82rem;">
+                <span style="color:#888;">{{ i.target_tipus }}</span>
+                {{ i.nom_target or i.target_id }}
+            </td>
+            <td style="font-size:0.82rem;">
+                {% if i.resultat_tipus == 'obrir_cami' %}
+                <span class="badge badge-open">Obre camí</span>
+                {% elif i.resultat_tipus == 'crear_objecte' %}
+                <span class="badge badge-star">Crea: {{ i.nom_resultat or i.resultat_id }}</span>
+                {% else %}
+                <span class="badge badge-no">Missatge</span>
+                {% endif %}
+                {% if i.resultat_missatge %}
+                <span style="color:#666;font-size:0.75rem;display:block;">{{ i.resultat_missatge[:40] }}{% if i.resultat_missatge|length > 40 %}…{% endif %}</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if i.consumeix %}
+                <span class="badge badge-yes">Sí</span>
+                {% else %}
+                <span class="badge badge-no">No</span>
+                {% endif %}
+            </td>
+            <td>
+                <div class="actions">
+                    <a href="/interaccions/{{ i.id }}/editar" class="btn btn-edit">Editar</a>
+                    <form method="post" action="/interaccions/{{ i.id }}/eliminar" style="display:inline"
+                          onsubmit="return confirm('Eliminar interacció?')">
+                        <button type="submit" class="btn btn-danger">Eliminar</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty">Cap interacció. <a href="/interaccions/nova" style="color:#70a8e8;">Crea'n una.</a></p>
+    {% endif %}
+</div>
+{% endblock %}

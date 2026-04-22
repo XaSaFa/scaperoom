@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Importar MariaDB{% endblock %}
+{% block content %}
+<h1>Importar des de MariaDB</h1>
+
+{% if resultat %}
+<div class="card" style="max-width:500px;">
+    <div class="card-header"><h2>✓ Importació completada</h2></div>
+    <table class="result-table">
+        <tr><td>Localitzacions</td><td>{{ resultat.localitzacions }}</td></tr>
+        <tr><td>Camins</td><td>{{ resultat.camins }}</td></tr>
+        <tr><td>Objectes</td><td>{{ resultat.objectes }}</td></tr>
+        <tr><td>Combinacions</td><td>{{ resultat.combinacions }}</td></tr>
+        <tr><td>Interaccions</td><td>{{ resultat.interaccions }}</td></tr>
+    </table>
+    <div style="padding:1rem 1.4rem;border-top:1px solid #2a2a2a;">
+        <p style="color:#888;font-size:0.85rem;margin-bottom:0.8rem;">
+            Recorda marcar una localització com a inicial per poder iniciar el joc.
+        </p>
+        <a href="/localitzacions" class="btn btn-primary">Anar a Localitzacions</a>
+    </div>
+</div>
+{% else %}
+<div class="import-box">
+    <p>
+        Aquesta operació llegeix totes les dades de la base de dades <strong>MariaDB</strong>
+        i les importa al fitxer <strong>SQLite</strong> local (<code>aventura.db</code>).
+    </p>
+    <p>
+        És una operació <strong>legacy d'un sol ús</strong>: migra la feina feta fins ara
+        i substitueix completament el contingut actual del SQLite.
+    </p>
+</div>
+
+<div class="import-warning">
+    ⚠ Atenció: s'esborraran totes les dades actuals del SQLite i es substituiran
+    per les de MariaDB. Aquesta acció no es pot desfer.
+</div>
+
+{% if error %}
+<div class="flash flash-error">{{ error }}</div>
+{% endif %}
+
+<form method="post">
+    <button type="submit" class="btn btn-import">↓ Confirmar importació</button>
+</form>
+{% endif %}
+{% endblock %}
