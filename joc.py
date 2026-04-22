@@ -139,9 +139,9 @@ async def mostrar_localitzacio(request: Request, id: int):
     objectes = get_objectes_sala(id)
 
     return templates.TemplateResponse(
+        request,
         "juga.html",
         {
-            "request":      request,
             "localitzacio": localitzacio,
             "sortides":     sortides,
             "objectes":     objectes,

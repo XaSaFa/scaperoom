@@ -14,8 +14,9 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 
 def _render(request, template, active, **kwargs):
     return templates.TemplateResponse(
+        request,
         template,
-        {"request": request, "active": active, "error": None, "success": None, **kwargs}
+        {"active": active, "error": None, "success": None, **kwargs}
     )
 
 
@@ -39,11 +40,11 @@ async def index(request: Request):
 @app.get("/localitzacions", response_class=HTMLResponse)
 async def localitzacions_list(request: Request, error: str = ""):
     locs = db.execute_query("SELECT * FROM localitzacions ORDER BY id")
-    return templates.TemplateResponse("localitzacions_list.html", {
-        "request": request, "active": "localitzacions",
-        "localitzacions": locs,
-        "error": error or None, "success": None,
-    })
+    return templates.TemplateResponse(
+        request,
+        "localitzacions_list.html",
+        {"active": "localitzacions", "localitzacions": locs, "error": error or None, "success": None},
+    )
 
 
 @app.get("/localitzacions/nova", response_class=HTMLResponse)
