@@ -465,10 +465,10 @@ async def importar_post(request: Request):
     try:
         import database_mariadb as mdb
         locs  = mdb.mariadb_fetch_all("SELECT id, nom, descripcio, imatge FROM localitzacions")
-        cams  = mdb.mariadb_fetch_all("SELECT id, nom1, nom2, localitzacio1, localitzacio2, tancat FROM camins")
-        objs  = mdb.mariadb_fetch_all("SELECT id, nom, descripcio, imatge, localitzacio_id, pos_x, pos_y, agafable, usos FROM objectes")
-        combs = mdb.mariadb_fetch_all("SELECT id, objecte_a, objecte_b, resultat_id FROM combinacions")
-        ints  = mdb.mariadb_fetch_all("SELECT id, objecte_id, target_tipus, target_id, resultat_tipus, resultat_id, resultat_missatge, consumeix FROM interaccions")
+        cams  = mdb.mariadb_fetch_all("SELECT id, nom1, nom2, localitzacio1, localitzacio2 FROM camins")
+        #objs  = mdb.mariadb_fetch_all("SELECT id, nom, descripcio, imatge, localitzacio_id, pos_x, pos_y, agafable, usos FROM objectes")
+        #combs = mdb.mariadb_fetch_all("SELECT id, objecte_a, objecte_b, resultat_id FROM combinacions")
+        #ints  = mdb.mariadb_fetch_all("SELECT id, objecte_id, target_tipus, target_id, resultat_tipus, resultat_id, resultat_missatge, consumeix FROM interaccions")
     except Exception as e:
         return _render(request, "importar.html", "", resultat=None, error=f"Error connectant a MariaDB: {e}")
 
@@ -493,28 +493,10 @@ async def importar_post(request: Request):
             )
         for r in cams:
             conn.execute(
-                "INSERT INTO camins (id, nom1, nom2, localitzacio1, localitzacio2, tancat) VALUES (?,?,?,?,?,?)",
-                (r["id"], r["nom1"], r["nom2"], r["localitzacio1"], r["localitzacio2"], 1 if r["tancat"] else 0)
+                "INSERT INTO camins (id, nom1, nom2, localitzacio1, localitzacio2) VALUES (?,?,?,?,?)",
+                (r["id"], r["nom1"], r["nom2"], r["localitzacio1"], r["localitzacio2"])
             )
-        for r in objs:
-            conn.execute(
-                "INSERT INTO objectes (id, nom, descripcio, imatge, localitzacio_id, pos_x, pos_y, agafable, usos, mida) VALUES (?,?,?,?,?,?,?,?,?,?)",
-                (r["id"], r["nom"], r.get("descripcio") or "", r.get("imatge") or "",
-                 r.get("localitzacio_id"), r.get("pos_x", 50), r.get("pos_y", 50),
-                 1 if r.get("agafable") else 0, r.get("usos", -1), r.get("mida", 10))
-            )
-        for r in combs:
-            conn.execute(
-                "INSERT INTO combinacions (id, objecte_a, objecte_b, resultat_id) VALUES (?,?,?,?)",
-                (r["id"], r["objecte_a"], r["objecte_b"], r["resultat_id"])
-            )
-        for r in ints:
-            conn.execute(
-                "INSERT INTO interaccions (id, objecte_id, target_tipus, target_id, resultat_tipus, resultat_id, resultat_missatge, consumeix) VALUES (?,?,?,?,?,?,?,?)",
-                (r["id"], r["objecte_id"], r["target_tipus"], r["target_id"],
-                 r["resultat_tipus"], r.get("resultat_id"), r.get("resultat_missatge") or "",
-                 1 if r.get("consumeix") else 0)
-            )
+
 
         conn.execute("PRAGMA foreign_keys = ON")
         conn.commit()
@@ -524,9 +506,7 @@ async def importar_post(request: Request):
     resultat = {
         "localitzacions": len(locs),
         "camins":         len(cams),
-        "objectes":       len(objs),
-        "combinacions":   len(combs),
-        "interaccions":   len(ints),
+
     }
     return _render(request, "importar.html", "", resultat=resultat)
 
